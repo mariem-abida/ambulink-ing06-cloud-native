@@ -1,0 +1,32 @@
+services:
+  db-test:
+    image: postgres:17@sha256:7958605b474b3d264a969cb3a123d6aa00ad1e1fe9da8a69984dabb704d93317
+    environment:
+      POSTGRES_DB: ambu_test
+      POSTGRES_USER: ambu_test
+      POSTGRES_PASSWORD: fictional-test-password-only
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [test-backend]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U ambu_test -d ambu_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  tests:
+    build:
+      context: .
+      target: test
+    environment:
+      DATABASE_URL: postgresql+psycopg://ambu_test:fictional-test-password-only@db-test:5432/ambu_test
+      TEST_DATABASE_URL: postgresql+psycopg://ambu_test:fictional-test-password-only@db-test:5432/ambu_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+    networks: [test-backend]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+networks:
+  test-backend:
+    internal: true

@@ -1,0 +1,16 @@
+{
+  "validated_at_utc": "2026-12-02T15:37:52.390312+00:00",
+  "checks": [
+    "Liveness and PostgreSQL readiness over real HTTP",
+    "API runs as non-root UID 10001",
+    "Application database role has no administrative privileges",
+    "PostgreSQL has no published host port",
+    "Create, retrieve, pagination, duplicate, validation and missing ID",
+    "Status update and reproducible idempotent fictional seed (3 then 0)",
+    "Real database outage: readiness and data return 503, liveness stays 200",
+    "API recovers after PostgreSQL returns",
+    "PostgreSQL data persists after both containers restart",
+    "Named volume preserves IDs, status and timestamps after down/up recreation",
+    "Custom-format PostgreSQL backup restores deleted row and complete state"
+  ]
+}

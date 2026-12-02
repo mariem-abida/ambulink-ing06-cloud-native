@@ -1,0 +1,26 @@
+{
+  "scope": "fresh isolated pre-publication installation",
+  "api_user": "10001:10001",
+  "api_read_only": true,
+  "api_cap_drop": [
+    "ALL"
+  ],
+  "api_security_opt": [
+    "no-new-privileges:true"
+  ],
+  "api_published_ports": [
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 8000,
+      "published": "18006",
+      "protocol": "tcp"
+    }
+  ],
+  "db_published_ports": [],
+  "db_host_port_bindings": {},
+  "private_backend": true,
+  "api_receives_admin_password": false,
+  "api_health": "healthy",
+  "db_health": "healthy"
+}

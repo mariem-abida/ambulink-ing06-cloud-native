@@ -1,0 +1,94 @@
+{
+  "two_no_cache_builds_passed": true,
+  "installed_versions_identical": true,
+  "bit_for_bit_identity_claimed": false,
+  "image_ids": [
+    "sha256:abd69b7a2ec3f94868457ff148867900ff98c8e1673909dd6ab6788d9e04929f",
+    "sha256:f4becd1315b3211e2379436c40c2a709c474e6a4a4ceb0cd459e005c179ed37a"
+  ],
+  "packages": [
+    [
+      "annotated-doc",
+      "0.0.7"
+    ],
+    [
+      "annotated-types",
+      "0.8.0"
+    ],
+    [
+      "anyio",
+      "4.16.0"
+    ],
+    [
+      "click",
+      "8.5.1"
+    ],
+    [
+      "fastapi",
+      "0.165.0"
+    ],
+    [
+      "greenlet",
+      "3.5.6"
+    ],
+    [
+      "h11",
+      "0.16.0"
+    ],
+    [
+      "idna",
+      "3.20"
+    ],
+    [
+      "opentelemetry-api",
+      "1.45.3"
+    ],
+    [
+      "pip",
+      "26.2.1"
+    ],
+    [
+      "psycopg",
+      "3.3.9"
+    ],
+    [
+      "psycopg-binary",
+      "3.3.9"
+    ],
+    [
+      "pydantic",
+      "2.14.4"
+    ],
+    [
+      "pydantic_core",
+      "2.50.5"
+    ],
+    [
+      "sqlalchemy",
+      "2.0.58"
+    ],
+    [
+      "starlette",
+      "1.10.0"
+    ],
+    [
+      "typing-inspection",
+      "0.4.5"
+    ],
+    [
+      "typing_extensions",
+      "4.16.0"
+    ],
+    [
+      "tzdata",
+      "2026.6"
+    ],
+    [
+      "uvicorn",
+      "0.55.0"
+    ]
+  ],
+  "python_base_digest": "sha256:62e80a1ff2a4af41c6fe72a629e5729463a4fd05ae89ecc9c812a6c1457f2cc7",
+  "postgres_base_digest": "sha256:7958605b474b3d264a969cb3a123d6aa00ad1e1fe9da8a69984dabb704d93317",
+  "both_digests_resolved_from_public_registry": true
+}

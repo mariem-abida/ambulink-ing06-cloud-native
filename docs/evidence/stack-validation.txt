@@ -1,0 +1,32 @@
+docker compose up --build -d --wait --wait-timeout 120
+PASS: Liveness and PostgreSQL readiness over real HTTP
+docker compose exec -T api id -u
+PASS: API runs as non-root UID 10001
+docker compose exec -T db psql -U ambulink -d ambulink -Atc SELECT rolsuper::text || ',' || rolcreatedb::text || ',' || rolcreaterole::text FROM pg_roles WHERE rolname = current_user
+PASS: Application database role has no administrative privileges
+docker compose ps -q db
+PASS: PostgreSQL has no published host port
+PASS: Create, retrieve, pagination, duplicate, validation and missing ID
+docker compose exec -T api python -m app.seed
+docker compose exec -T api python -m app.seed
+PASS: Status update and reproducible idempotent fictional seed (3 then 0)
+docker compose stop db
+PASS: Real database outage: readiness and data return 503, liveness stays 200
+docker compose up -d --wait --wait-timeout 120
+PASS: API recovers after PostgreSQL returns
+docker compose restart db api
+PASS: PostgreSQL data persists after both containers restart
+docker compose ps -q db
+docker compose down
+docker compose up -d --wait --wait-timeout 120
+docker compose ps -q db
+PASS: Named volume preserves IDs, status and timestamps after down/up recreation
+docker compose exec -T db pg_dump -U ambulink -d ambulink -Fc -f /tmp/validation.dump
+docker compose exec -T db psql -U ambulink -d ambulink -v ON_ERROR_STOP=1 -c DELETE FROM ambulances WHERE id = '38b24458-7a3b-42e4-8d12-c210f4f556e1'
+docker compose stop api
+docker compose exec -T db pg_restore -U ambulink -d ambulink --clean --if-exists --no-owner --exit-on-error /tmp/validation.dump
+docker compose up -d --wait --wait-timeout 120 api
+PASS: Custom-format PostgreSQL backup restores deleted row and complete state
+docker compose down -v --remove-orphans
+Isolated validation stack removed: ambulink-validation-e74b5bd01089
+SUCCESS: 11 real-stack checks passed.
